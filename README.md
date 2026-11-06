@@ -2,9 +2,6 @@
 
 ## 1. Project Overview
 
-**Project Type:** Full-stack proof-of-concept (FastAPI backend + React frontend)
-**Status:** Development
-
 A computer-vision service: a FastAPI backend fuses RGB and thermal camera frames into a single blended image, and a React + Vite frontend provides a dashboard to try it.
 
 The `FusionService` (`backend/app/services/fuse_multispectral_frames.py`) decodes the RGB and thermal inputs with OpenCV, resizes the thermal frame to match the RGB dimensions, applies a colormap to the thermal image, and alpha-blends it onto the RGB frame. If OpenCV isn't installed, or no images are supplied, it falls back to synthetic frames/simulated output so the endpoint still returns a usable response.
